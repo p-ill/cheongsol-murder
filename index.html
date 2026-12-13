@@ -34,6 +34,7 @@ button.red:hover{background:#9c0f14}
 .gm{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#c4161c;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer;transition:transform .15s}
 .gm.hl{transform:translate(-50%,-50%) scale(1.35);background:#000}
 .cuBox{margin-top:10px}.cuBox .lb{font-size:12.5px;font-weight:700;margin-bottom:4px}.cuBox textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13.5px;padding:8px 10px;border:1.5px dashed #777;background:#fffef9;color:#111;resize:vertical}
+.intro{font-size:14.5px;line-height:1.75;margin-bottom:12px}.intro p{margin:0 0 8px}
 .gtip{position:absolute;z-index:3;max-width:46%;background:#fff;color:#111;border:2px solid #111;padding:9px 12px;font-size:13.5px;line-height:1.55;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .gl{margin:6px 0 10px 22px;font-size:14px}.gl li{padding:4px 6px;border-radius:2px;cursor:default}.gl li.hl{background:#111;color:#fff}
 .quick{margin:2px 0 0 18px;font-size:13.5px;color:#333}.quick li{padding:2px 0}
@@ -88,6 +89,8 @@ h3{font-size:15px;font-weight:800;margin:16px 0 6px}
 #sndBtn{position:fixed;top:10px;right:10px;z-index:96;font-size:12px;padding:5px 10px;background:rgba(0,0,0,.6);border:1px solid #555;color:#ddd}
 .credit{position:fixed;right:10px;bottom:6px;font-size:11px;color:#777;z-index:91}
 #localNote.net{display:block!important;color:#c9a227}
+#localNote{pointer-events:none}
+@media (max-width:760px){body:has(#game.on) #localNote{bottom:74px}}
 #localNote{position:fixed;left:10px;bottom:6px;font-size:11px;color:#888;z-index:91;max-width:70vw}
 
 /* 타이틀 */
@@ -424,13 +427,15 @@ const CHECK_FREE = 10*60*1000;     // 빈 조서 책자 확인 시간
 const PENALTY = 60*1000;
 const PHOTO_DIR = 'assets/items/', PHOTO_ALT = ['items/assets/items/','items/','assets/'];
 const ORIGIN_NOTE = "이 게임은 '마피아 없는 마피아' 아이디어에서 착안했습니다.";
+const INTRO_TEXT = `<p><b>청솔동 살인사건</b>은 서사와 과몰입이 중요한 2인 롤플레잉 게임입니다.</p>
+<p>정답을 맞히는 추리보다, 캐릭터가 되어 상대를 추궁하고 해명하며 많은 대화를 나눌수록 더욱 즐겁게 플레이할 수 있습니다.</p>`;
 const FREE_NOTE = '직업과 설정은 AU 의상 같은 기본값입니다. 물건, 시각, 기록 같은 사건의 사실은 바뀌지 않지만, 그 물건을 왜 지녔는지와 그날 밤 숨긴 일은 책자의 「내 캐릭터식으로 고쳐 쓰기」 칸에 바꿔 쓸 수 있습니다. 고쳐 쓴 내용은 조서에 그대로 실립니다. 성격과 말투는 당신의 캐릭터 그대로 가져오세요.';
 /* 결말 직전 후킹용: 그 시간 각 직업이 실제로 하던 일 (한 줄) */
 const SHORT = {neet:'폐건물 문 앞에서 무너지고 있었다',rider:'빚진 동생을 피해 골목에 숨어 있었다',office:'형수의 창문을 올려다보고 있었다',
   doctor:'7년 전 자신이 죽게 한 남자의 자리에 앉아 있었다',clerk:'가게 재고를 빼돌려 팔고 있었다',lawmaker:'건설사 대표에게 뇌물을 받고 있었다',
   gangster:'어머니의 노점 천막을 접고 있었다',thief:'훔친 돌반지를 돌려주러 남의 집에 숨어들어 있었다'};
 /* 진술 대조가 열리는 말 */
-const OUTSIDER_RE = /(다른 ?사람|누군가|제\s?3|진범|진짜 범인|범인은 따로|따로 있|둘 ?다 ?아니|우리 ?둘 ?다|밖에 있|딴 ?놈|다른 ?놈|세 번째|셋째|누가 더 있)/;
+const OUTSIDER_RE = /(다른 ?사람|누군가|제\s?3|진범|진짜 범인|범인은 따로|따로 있|둘 ?다 ?아니|우리 ?둘 ?다|밖에 있|딴 ?놈|다른 ?놈|세 번째|셋째|누가 더 있|뒷계단|22 ?: ?20|22시 ?20분|열 ?시 ?이십 ?분|부딪|누구 ?못 ?봤|누구 ?봤|떨어뜨|주웠)/;
 
 /* =========================================================
    1. 사건
@@ -797,7 +802,8 @@ function chatArr(){const c=S.room&&S.room.chat||{};return Object.keys(c).map(id=
 function P(r){return (S.room&&S.room.players&&S.room.players[r])||{};}
 function pName(r){return P(r).name||(r==='A'?'용의자 갑':'용의자 을');}
 function jobName(r){const p=P(r);if(S.room&&S.room.mode==='free')return p.jobText||'?';return p.job?JOBS[p.job].name:'?';}
-function setup(){return (S.room&&S.room.setup)||{};}
+/* Firebase는 빈 객체·배열을 저장하지 않으므로 기본값을 채워서 돌려준다 */
+function setup(){const su=(S.room&&S.room.setup)||{};['items','role','place','secret'].forEach(k=>{if(!su[k])su[k]={};});if(!su.jointOpts)su.jointOpts=[];return su;}
 function myItems(r){const su=setup();const base=(su.items&&su.items[r])||[];const rv=S.room&&S.room.revealed&&S.room.revealed[r];return rv&&rv.item?base.concat([rv.item]):base;}
 function isStory(){return S.room&&S.room.mode==='story';}
 function isHost(){return S.room&&S.room.host===S.me;}
@@ -1001,7 +1007,7 @@ $('modalBg').addEventListener('mousedown',e=>{if(e.target.id==='modalBg')closeMo
 const closeBtn=()=>`<div class="mBtns"><button class="ghost" onclick="closeModal()">닫기</button></div>`;
 const TW_TEXT='이 게임에는 자살 시도, 가정폭력, 스토킹, 약물 과다 복용, 교살을 포함한 살인 묘사, 의료 사고로 인한 사망이 언급됩니다.';
 (function(){let seen=false;try{seen=localStorage.getItem('nm_tw')==='1'}catch(e){}
-  if(!seen){modal(`<h2>시작하기 전에</h2><p class="tw" style="font-size:14px;line-height:1.8">${TW_TEXT}<br>불편하다면 언제든 플레이를 멈춰주세요.</p><div class="mBtns"><button id="twOk">확인했습니다</button></div>`);
+  if(!seen){modal(`<h2>시작하기 전에</h2><div class="intro">${INTRO_TEXT}</div><p class="tw" style="font-size:14px;line-height:1.8">${TW_TEXT}<br>불편하다면 언제든 플레이를 멈춰주세요.</p><div class="mBtns"><button id="twOk">확인했습니다</button></div>`);
     $('twOk').onclick=()=>{try{localStorage.setItem('nm_tw','1')}catch(e){}closeModal();};}})();
 
 /* =========================================================
@@ -1217,7 +1223,7 @@ function bookPages(){
   }else{const role=su.role[r];
     pages.push({t:'당신에 대해',h:`${bkTitle('당신에 대해')}${tbl([['직업',`<b>${esc(P(r).jobText)}</b>`],['장부에 이름이<br>있는 이유','당신이 정하세요. 돈을 빌렸든, 받으러 갔든, 이름만 빌려줬든.'],['맞은편',`${esc(pName(S.opp))} · ${esc(jobName(S.opp))}`]])}`});
     pages.push({t:'알리바이',h:`${bkTitle('알리바이')}${tbl([['필요한 시각',CASE.alibiTimes],['진술 방법','심문하면서 직접 말합니다. 한 번 한 말은 대화 기록에 남고, 말이 바뀌면 의심받는 건 당신입니다.']].concat(role==='culprit'?[['위장 예시','"21:40부터 22:30까지 집에서 TV를 봤다. 혼자 살아서 증명할 사람은 없다."']]:[]))}`});
-    pages.push({t:'물품 목록',h:`${bkTitle('물품 목록','무작위로 주어진 것들 · 회색 글씨는 원래 주인의 해명 예시')}${its.map((it,i)=>itemCardHTML(it,i)).join('')}`});
+    pages.push({t:'물품 목록',h:`${bkTitle('물품 목록','무작위로 주어진 것들 · 왜 갖고 있었는지는 당신이 정하세요')}${its.map((it,i)=>itemCardHTML(it,i)).join('')}`});
   }
   pages.push({t:'진실',h:`${bkTitle('진실','나만 아는 것')}${secretHTML(r)}`});
   return pages;
@@ -1249,7 +1255,7 @@ document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||el.datas
   clearTimeout(S.cuT);S.cuT=setTimeout(()=>NET.update(RP(S.code)+'/players/'+S.me,{cu:S.cu}),500);});
 function itemCardHTML(it,i,edit){
   const own=it.kind==='clue'||it.kind==='trace';
-  const say=it.say?(isStory()?`<div>해명 예시: "${esc(it.say)}"</div>`:`<div class="grey">(${esc(it.src)}) 예: "${esc(it.say)}"</div>`):'';
+  const say=it.say&&isStory()?`<div>해명 예시: "${esc(it.say)}"</div>`:'';
   const sec=it.secret&&(isStory()||own)?`<div class="grey">${own?'':'비설 <span class="mine">나만 아는 정보입니다</span> — '}${esc(it.secret)}</div>`:'';
   const real=it.real?`<div><b>실제로 사용한 흉기다.</b></div>`:'';
   const cc=CAT_OF(it),cat=cc>=0?' · '+CATS_S[cc]:'';
@@ -1333,7 +1339,7 @@ function openItem(who,it,i){
     else if(q&&q.v==='silent')h+=`<p class="verdict">해명하지 않았다. 이 물건은 의심이 되었다.</p>`;
     else{const asked=q&&!q.v;
       h+=`${asked?`<p class="warn">추궁당했다. <b id="mCnt"></b> 안에 해명하지 않으면 의심이 된다.</p>`:'<p class="grey" style="margin-top:8px">추궁당하기 전에 먼저 해명해 둘 수도 있습니다.</p>'}
-      <div class="slotE"><div class="lb">해명</div><textarea id="exIn" rows="4" maxlength="300" placeholder="${esc(it.say?'예: '+it.say:'이 물건을 왜 갖고 있는지 말하세요.')}">${isStory()&&!asked?esc(it.say):''}</textarea>${it.say?`<div class="grey">${isStory()?'':'('+esc(it.src)+') '}예: "${esc(it.say)}"</div>`:''}</div>`;
+      <div class="slotE"><div class="lb">해명</div><textarea id="exIn" rows="4" maxlength="300" placeholder="${esc(it.say&&isStory()?'예: '+it.say:'이 물건을 왜 갖고 있었는지, 당신의 캐릭터로 말하세요.')}">${isStory()&&!asked?esc(it.say):''}</textarea>${it.say&&isStory()?`<div class="grey">예: "${esc(it.say)}"</div>`:''}</div>`;
       btns='<button id="mExplain">해명한다</button>';}
   }else{
     if(!q){if(canAsk()){h+=`<div class="slotE"><div class="lb">무엇이 수상한가</div><textarea id="askIn" rows="2" maxlength="200" placeholder="예: ${esc(ASK_HINT[c]||'이건 대체 뭐지?')}"></textarea><div class="grey">구체적으로 물을수록 상대가 대답하기 쉽습니다.</div></div>`;btns='<button id="mAsk" class="danger">추궁한다</button>';}
@@ -1664,7 +1670,7 @@ function buildReport(){
     truth=`<div class="sec">1. 진범</div><p><b>이번 판에는 진범이 있었다.</b> 진범은 ${esc(pName(C))}(${esc(jobName(C))})였다.</p>
       <table>${grp('그날 밤',[['21:50','뒷계단으로 2층에 올라갔다.'],['22:00',`${esc(w?w.name:'흉기')}${w?pj(w.name,'으로/로'):'로'} 마정복을 죽이고 금고의 현금을 챙겼다.`],['22:20',`뒷계단으로 내려와 뒷골목으로 달아났다. 그때 ${esc(su.trace.item)}${pj(su.trace.item,'을/를')} 남겼다.`]])}
       ${grp('무고한 쪽의 기억',timed([memoryLine(C==='A'?'B':'A')]).map(x=>[x[0],x[1].replace(/^,\s*/,'')]))}</table>`;
-  }else{const pk=['A','B'].find(w=>su.role[w]==='pickup'),wt=['A','B'].find(w=>su.role[w]==='witness'),where=w=>su.place[w]||`${pName(w)}이 있던 곳`;
+  }else{const pk=['A','B'].find(w=>su.role[w]==='pickup'),wt=['A','B'].find(w=>su.role[w]==='witness'),where=w=>su.place[w]||(su.role[w]==='pickup'?'뒷계단 근처':'골목 어귀');
     truth=`<div class="sec">1. 진범</div><p><b>두 피의자는 모두 무고했다.</b> 범인은 처음부터 이 방에 없었다.</p>
       <table>${one('진범',esc(cause.culprit))}${one('동기',esc(cause.motive))}${grp('그날 밤',timed(cause.story))}
       ${grp('도주 경로',[['22:18',`진범은 뒷계단으로 내려와 ${esc(where(pk))}에서 ${esc(pName(pk))}${pj(pName(pk),'과/와')} 부딪혀 ${esc(cl.item)}${pj(cl.item,'을/를')} 떨어뜨렸다.`],['22:22',`${esc(where(wt))} 앞을 지나 사라졌다. ${esc(pName(wt))}${pj(pName(wt),'이/가')} 본 것은 ${esc(cl.trait)}였다.`]])}</table>`;}
@@ -1679,8 +1685,10 @@ function buildReport(){
         ${grp('물건의 사연',its)}
         ${said.length?grp('심문에서 한 해명',said):one('심문에서 한 해명','추궁받은 것이 없다.')}</table>`;}
     const sc=su.secret[w],rvx=r.revealed&&r.revealed[w];
-    if(su.role[w]==='culprit')return `<div class="sec">${n}. ${esc(pName(w))} · ${esc(jobName(w))} <span class="mini">진범</span></div>`;
-    return `<div class="sec">${n}. ${esc(pName(w))} · ${esc(jobName(w))}</div><table><tr><th>비밀 키워드</th><td>${sc.keywords.map(esc).join(' · ')}</td></tr><tr><th>숨긴 이유</th><td>${esc(sc.why)}</td></tr><tr><th>털어놓은 것</th><td>${rvx&&rvx.text?esc(rvx.text):'끝까지 말하지 않았다.'}</td></tr></table>`;};
+    const fi=(r.inter&&r.inter[w])||{},fits=myItems(w).filter(i=>i.kind!=='evidence').map(i=>[esc(i.name),fi[i.k]&&fi[i.k].text?`"${esc(fi[i.k].text)}"`:'<span class="grey">추궁받지 않았다.</span>']);
+    const told=rvx&&rvx.text?esc(rvx.text)+(rvx.item&&rvx.item.name&&rvx.item.name!=='털어놓은 그날 밤'?`<br><span class="grey">내민 증거: ${esc(rvx.item.name)}</span>`:''):'끝까지 말하지 않았다.';
+    if(su.role[w]==='culprit')return `<div class="sec">${n}. ${esc(pName(w))} · ${esc(jobName(w))} <span class="mini">진범</span></div><table>${grp('소지품과 해명',fits)}${one('털어놓은 것',told)}</table>`;
+    return `<div class="sec">${n}. ${esc(pName(w))} · ${esc(jobName(w))}</div><table>${one('비밀 키워드',sc.keywords.map(esc).join(' · '))}${one('숨긴 이유',esc(sc.why))}${grp('소지품과 해명',fits)}${one('털어놓은 것',told)}</table>`;};
   const p2=`<div class="sheet">${head('진실')}${truth}${perPlayer('A',2)}${perPlayer('B',3)}${sign}${foot}</div>`;
   const memoBlock=w=>{const tg=w==='A'?'B':'A',m=r.memo&&r.memo[w],hit=oc.C===tg,inter=(r.inter&&r.inter[tg])||{};
     const L=myItems(tg).filter(it=>inter[it.k]&&inter[it.k].v);
