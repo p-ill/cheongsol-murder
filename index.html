@@ -5,16 +5,13 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>그리고 아무도 없었다 : 청솔동 살인 사건</title>
-<meta name="description" content="2인 심문 롤플레잉 웹게임. 상대를 추궁하고, 해명을 믿을지 정하라. 예상 플레이 타임 20~50분.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://p-ill.github.io/cheongsol-murder/">
 <meta property="og:title" content="그리고 아무도 없었다 : 청솔동 살인 사건">
-<meta property="og:description" content="2인 심문 롤플레잉 웹게임 · 20~50분 · 링크 공유로 바로 플레이">
 <meta property="og:image" content="https://p-ill.github.io/cheongsol-murder/thumbnail.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="그리고 아무도 없었다 : 청솔동 살인 사건">
-<meta name="twitter:description" content="2인 심문 롤플레잉 웹게임 · 20~50분">
 <meta name="twitter:image" content="https://p-ill.github.io/cheongsol-murder/thumbnail.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;900&display=swap">
@@ -780,7 +777,7 @@ const NET = (FIREBASE_CONFIG&&window.firebase) ? makeFirebaseNet() : makeLocalNe
 if(FIREBASE_CONFIG&&!window.firebase)setTimeout(()=>{const ln=document.getElementById('localNote');ln.classList.add('net');ln.textContent='서버 스크립트를 불러오지 못했어요. 광고 차단을 끄거나 새로고침해 주세요.';},0);
 if(NET.mode==='local'&&!FIREBASE_CONFIG) document.getElementById('localNote').textContent='로컬 테스트 모드 · 같은 브라우저 탭 두 개로 테스트할 수 있어요';
 else{const ln=document.getElementById('localNote');ln.textContent='서버 연결 중…';ln.classList.add('net');
-  try{firebase.database().ref('.info/connected').on('value',s=>{window.NET_ONLINE=!!s.val();ln.textContent=window.NET_ONLINE?'':'서버 연결 중… 계속 이 상태면 새로고침해 주세요';});}catch(e){ln.textContent='서버 연결 오류: '+e.message;}}
+  try{firebase.database().ref('.info/connected').on('value',s=>{window.NET_ONLINE=!!s.val();if(window.NET_ONLINE&&window.onNetBack)window.onNetBack();ln.textContent=window.NET_ONLINE?'':'서버 연결 중… 계속 이 상태면 새로고침해 주세요';});}catch(e){ln.textContent='서버 연결 오류: '+e.message;}}
 window.addEventListener('unhandledrejection',e=>{const m=String(e.reason&&(e.reason.message||e.reason)||'');if(/permission|offline|denied|network|firebase/i.test(m))toast('연결 오류: '+m.slice(0,80));});
 const RP=c=>`${ROOT}/rooms/${c}`, LP=c=>`${ROOT}/live/${c}`;
 /* ---------------------------------------------------------
@@ -896,6 +893,8 @@ function nz(o){const a=A();if(!a||!SND.noise)return;const t=a.currentTime+(o.del
   s.connect(f).connect(g).connect(SND.master);s.start(t,Math.random());s.stop(t+o.dur+.02);}
 const sfx={
   click(){nz({type:'highpass',freq:2800,dur:.035,vol:.18});tone(900,.03,.03,'square');},
+  /* 버튼 '달칵': 눌리는 딸깍 + 짧은 둔탁함 + 놓이는 틱 */
+  btn(){nz({type:'bandpass',freq:1900,q:3,dur:.025,vol:.32});tone(150,.06,.16,'triangle');nz({type:'highpass',freq:4200,dur:.014,vol:.13,delay:.05});},
   page(){nz({type:'bandpass',freq:2400,to:700,q:.6,dur:.32,vol:.35,att:.04});},
   paper(){nz({type:'lowpass',freq:3000,to:700,dur:.55,vol:.22,att:.06});},
   pick(){tone(110,.14,.25);nz({type:'lowpass',freq:900,dur:.06,vol:.2});},
@@ -918,6 +917,9 @@ function startAmb(){const a=A();if(!a||SND.amb)return;
 function sndUI(){$('sndBtn').textContent=SND.on?'소리 켬':'소리 끔';if(SND.master)SND.master.gain.value=SND.on?1:0;}
 $('sndBtn').onclick=()=>{SND.on=!SND.on;try{localStorage.setItem('nm_snd',SND.on?'1':'0')}catch(e){}A();sndUI();};sndUI();
 document.addEventListener('pointerdown',()=>A(),{once:true});
+/* 모든 버튼에 달칵 (총·발사처럼 자기 소리가 있는 버튼은 제외) */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('button,.job,[data-end],[data-bp]');
+  if(!b||b.disabled||b.closest('#gunBox')||/^(mFire|gunBox|sndBtn)$/.test(b.id))return;try{sfx.btn();}catch(_){}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled&&!b.dataset.nosnd&&b.id!=='sndBtn')sfx.click();},true);
 
 /* =========================================================
@@ -1128,6 +1130,15 @@ function enter(code,role){
   history.replaceState(null,'','?room='+code);sfx.door();
   NET.update(RP(code)+'/players/'+role,{online:true});NET.onDisconnectSet(RP(code)+'/players/'+role+'/online',false);
   NET.on(RP(code),onRoom);NET.on(LP(code),v=>S.live=v||{});}
+/* 재접속: 모바일에서 잠깐 앱을 나갔다 오면 서버가 '오프라인'으로 바꿔 둔다.
+   다시 연결되거나 화면으로 돌아오면 온라인 표시와 끊김 예약을 다시 건다. */
+function markOnline(){if(!S.code||!S.me)return;const r=S.room;if(!r||!r.players||!r.players[S.me])return;
+  NET.update(RP(S.code)+'/players/'+S.me,{online:true});NET.onDisconnectSet(RP(S.code)+'/players/'+S.me+'/online',false);}
+window.onNetBack=()=>{try{markOnline();}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;
+  try{if(window.firebase&&firebase.apps&&firebase.apps.length)firebase.database().goOnline();}catch(e){}
+  try{markOnline();}catch(e){}});
+addEventListener('pageshow',()=>{try{markOnline();}catch(e){}});
 renderTitle();
 (async()=>{const s=getSess();if(s&&qs&&s.code===qs){const r=await NET.get(RP(s.code));if(r&&r.players&&r.players[s.role])enter(s.code,s.role);}})();
 
