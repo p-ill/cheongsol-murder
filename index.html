@@ -403,7 +403,16 @@ h3{font-size:15px;font-weight:800;margin:16px 0 6px}
     "stats": { ".read": false, ".write": true },
     "logs":  { ".read": false, ".write": true } } } }
 */
-const FIREBASE_CONFIG = null;   // 러시안 룰렛에서 쓰던 설정을 붙여 넣으면 온라인 플레이
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyANNBqAS6MgRIWvZn9TWpXXhMtCjAW6ejc",
+  authDomain: "cheongsol-murder.firebaseapp.com",
+  /* Realtime Database 화면 맨 위에 보이는 주소와 같아야 한다. 다르면 이 줄만 바꿀 것 */
+  databaseURL: "https://cheongsol-murder-default-rtdb.firebaseio.com",
+  projectId: "cheongsol-murder",
+  storageBucket: "cheongsol-murder.firebasestorage.app",
+  messagingSenderId: "230275715509",
+  appId: "1:230275715509:web:a56e6a113704292ecbc9fc"
+};
 const ROOT = 'nomafia';
 const LIMIT = 15*60*1000;
 const CHECK = 10*60*1000;          // 스토리 모드 책자 확인 시간
