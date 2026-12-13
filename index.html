@@ -251,7 +251,7 @@ h3{font-size:15px;font-weight:800;margin:16px 0 6px}
 .log .w{color:#777;font-size:12px;margin-right:8px;font-weight:700}
 #toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#fff;color:#000;border:1.5px solid #000;padding:9px 16px;z-index:97;display:none;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.4);max-width:90vw}
 .docList div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ddd;font-size:14px}
-.docList .lock{color:#aaa}.docList div[data-end]{cursor:pointer}.docList .got:hover{background:#efece4}
+.docList .lock{color:#aaa}.sus{color:#b30f26;font-size:12.5px;font-weight:700;line-height:1.45;margin-top:4px}#itemRow .sus{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.susBox{margin-top:8px;padding:8px 10px;border-left:3px solid #b30f26;background:#fbeef0;color:#7d0a1b;font-size:13.5px;line-height:1.5}.susBox b{margin-right:6px}.sus2{margin-top:8px;padding-top:7px;border-top:1px dashed #d9a6ae}.sus2 .lb{font-size:12px;font-weight:700;color:#b30f26;margin-bottom:3px}.sus2 ul{margin:0 0 0 16px;padding:0}.sus2 li{padding:1px 0}.sus2b{color:#9a2a3a;font-size:12.5px;line-height:1.5;margin-top:2px}.docList div[data-end]{cursor:pointer}.docList .got:hover{background:#efece4}
 .endCard{border:2px solid #111;padding:18px 16px 14px;background:#fbfaf6;position:relative}
 .endCard .endNo{font-size:12px;letter-spacing:.1em;color:#8c0d1f;font-weight:700}
 .endCard h2{margin:6px 0 10px;font-size:24px}
@@ -554,8 +554,8 @@ neet:{name:'백수',concept:'자존심만 남은 알코올 중독자. 말끝마�
      choke:['늘어난 벨트','자택','나도 정장 입을 일 생기는 사람이야.','이 벨트로 목숨을 끊으려 한 적이 있다.'],
      stab:['날이 없는 식칼 손잡이','자택','…다 무뎌져서 버렸어. 정말이야.','아버지의 폭력 이후로 날붙이를 보지 못한다. 칼날은 그가 직접 부러뜨려 버렸다.'],
      drug:['우울증 약','자택','하! 요즘 세상에 정신병 하나 없는 사람이 어디 있다고.','실제로 복용 중인 약이다. 몇 년째 용량만 늘고 있다.']},
-  g:{time:['21:34경 편의점 결제 내역이 찍힌 영수증 한 장','소지품','…기억 안 나. 취하면 내가 언제 나갔다 왔는지도 몰라.','기억에 없는 21:34 소주 결제가 찍혀 있다. 청솔빌딩 맞은편 편의점. 사망 추정 직전, 그는 현장 바로 앞에 있었다.'],
-     motive:['피가 묻은 손수건','소지품','…헌혈하고 집에 가는 길에 피가 터졌어. 그뿐이야. 그래도 편의점 상품권 만 원짜리는 받았으니 이틀은 버티겠지.','코피가 터진 건 사실이다. 다만 그날 밤 폐건물 문을 치다 찢어진 주먹을 감싼 것도 이 손수건이다.'],
+  g:{time:['21:34경 편의점 결제 내역이 찍힌 영수증 한 장','소지품','…기억 안 나. 취하면 내가 언제 나갔다 왔는지도 몰라.','기억에 없는 21:34 소주 결제가 찍혀 있다. 청솔빌딩 맞은편 편의점. 사망 추정 직전, 그는 현장 바로 앞에 있었다.','21:34 결제 · 청솔빌딩 바로 맞은편 편의점'],
+     motive:['피가 묻은 손수건','소지품','…헌혈하고 집에 가는 길에 피가 터졌어. 그뿐이야. 그래도 편의점 상품권 만 원짜리는 받았으니 이틀은 버티겠지.','코피가 터진 건 사실이다. 다만 그날 밤 폐건물 문을 치다 찢어진 주먹을 감싼 것도 이 손수건이다.','손수건 가득 마른 피가 배어 있다 · 그날 밤 묻은 피다'],
      decoy:['빈 소주병 한 궤짝','자택','…왜. 직업도 없는 백수 주제에 술이나 처마시는 꼴이 한심한가?','몇 병은 깨져 있다. 깬 기억은 없다.']},
   alibi:{d1:'19:00~20:30  인력사무소에 일자리를 알아보러 갔다. 오늘은 일이 없다더라.',
      d2:'20:30~21:20  편의점에서 복권과 컵라면, 김밥을 사서 집에 왔다. 이번 복권은 제발 되길 빌며 저녁을 먹었다.',
@@ -577,8 +577,8 @@ rider:{name:'배달 라이더',concept:'그래도 하루하루 잘 살아보려�
      choke:['짐 고정용 고무 밧줄 두 줄','오토바이','배달통 고정용이야. 이거 없으면 국물 다 쏟아.','두 줄의 색이 다르다. 하나는 편의점 앞 남의 오토바이에서 슬쩍한 것.'],
      stab:['접이식 커터칼','조끼 주머니','박스 테이프 뜯을 때 써. 라이더 필수품이야.','손잡이에 망한 가게 이름이 새겨져 있다. 이것만큼은 버리지 못했다.'],
      drug:['카페인 알약과 진통제','오토바이 수납함','하루 열네 시간을 타려면 이 정도는 먹어야 버텨.','허리가 망가진 지 오래다. 병원 갈 돈이 없어 정량의 두 배씩 삼킨다.']},
-  g:{time:['21:40에 끊긴 배달 앱 콜 내역','휴대폰','그날 마지막 픽업은 21:31, 청솔빌딩 1층 해장국집이었어. 그다음엔 앱이 튕겼고.','앱이 튕긴 게 아니다. 21:40 그가 직접 오프라인으로 돌렸다. 청솔빌딩에서 받은 해장국은 한 시간이 지나서야 배달 완료되었다.'],
-     motive:['마정복의 독촉 문자가 찍힌 휴대폰','휴대폰','이자 좀 밀렸어. 이 동네 사람 다 그래.','"이번 달도 내지 못하면 가게 보증인한테 연락한다." 같은 날 오후, 그는 30만 원짜리 무선 이어폰을 할부로 샀다. 기분이 처지는 날엔 이렇게 질러버린다.'],
+  g:{time:['21:40에 끊긴 배달 앱 콜 내역','휴대폰','그날 마지막 픽업은 21:31, 청솔빌딩 1층 해장국집이었어. 그다음엔 앱이 튕겼고.','앱이 튕긴 게 아니다. 21:40 그가 직접 오프라인으로 돌렸다. 청솔빌딩에서 받은 해장국은 한 시간이 지나서야 배달 완료되었다.','21:40, 사망 추정 시각이 시작되는 순간 콜이 끊겼다 · 마지막 픽업은 청솔빌딩 1층'],
+     motive:['마정복의 독촉 문자가 찍힌 휴대폰','휴대폰','이자 좀 밀렸어. 이 동네 사람 다 그래.','"이번 달도 내지 못하면 가게 보증인한테 연락한다." 같은 날 오후, 그는 30만 원짜리 무선 이어폰을 할부로 샀다. 기분이 처지는 날엔 이렇게 질러버린다.','보낸 사람 마정복 · "이번 달도 내지 못하면 가게 보증인한테 연락한다."'],
      decoy:['낯선 여성용 지갑','배달통','손님이 흘리고 간 거야. 돌려주려고 했어.','정말 돌려줄 생각이었다. 다만 안에 있던 현금 3만 원은 이미 없다.']},
   alibi:{d1:'19:00~20:30  저녁 피크. 큰길 일대를 돌며 콜 아홉 건을 처리했다.',
      d2:'20:30~21:20  계속 배달. 21:00쯤 편의점 앞에서 캔커피를 마시며 다음 콜을 기다렸다.',
@@ -600,8 +600,8 @@ office:{name:'사무직 직원',concept:'피해망상에 찌든 어른. 음침�
      choke:['둘둘 감긴 랜선 뭉치','자택 현관','사무실 랜선 교체하고 남은 거 챙겨왔어.','매일 밤 현관문 손잡이를 이걸로 묶어두고 잔다. 누가 들어올 것 같아서.'],
      stab:['은색 페이퍼나이프','직장 서랍','우편물 뜯을 때 써. 손으로 뜯으면 지저분하잖아.','형수가 몇 년 전 생일에 준 선물이다. 손잡이에 그의 이니셜이 새겨져 있다.'],
      drug:['처방 수면제','자택','잠이 안 와. 자꾸 누가 문 앞에 서 있는 것 같아서.','아내가 떠난 뒤로 약 없이 잠든 날이 하루도 없다.']},
-  g:{time:['청솔동역 하차가 찍힌 교통카드 내역','지갑','퇴근하고 지하철 탔어. 기록 다 있잖아.','21:28 청솔동역 하차. 그의 집은 두 정거장 더 가야 한다. 이 역에서 내릴 이유가 없었다.'],
-     motive:['그의 이름이 적힌 차용증 사본','자택','내 이름으로 된 빚이야. 내가 쓰지도 않은.','서명의 필체는 형의 것이다. 그는 매일 밤 이 종이를 꺼내 본다.'],
+  g:{time:['청솔동역 하차가 찍힌 교통카드 내역','지갑','퇴근하고 지하철 탔어. 기록 다 있잖아.','21:28 청솔동역 하차. 그의 집은 두 정거장 더 가야 한다. 이 역에서 내릴 이유가 없었다.','21:28 청솔동역 하차 · 그의 집은 두 정거장 더 가야 한다'],
+     motive:['그의 이름이 적힌 차용증 사본','자택','내 이름으로 된 빚이야. 내가 쓰지도 않은.','서명의 필체는 형의 것이다. 그는 매일 밤 이 종이를 꺼내 본다.','채권자 마정복 · 채무자 칸에 그의 이름과 서명'],
      decoy:['망원 렌즈가 달린 카메라','자택','취미로 새 찍어.','메모리카드에 새 사진은 한 장도 없다.']},
   alibi:{d1:'19:00~20:30  야근. 20:40에 퇴근했다.',d2:'20:30~21:20  지하철로 이동.',
      mem:'청솔동역엔 21:40쯤 내렸다.',rec:'교통카드 21:28 청솔동역 하차',
@@ -622,8 +622,8 @@ doctor:{name:'의사',concept:'선량한 의사. 돈보다 환자를 먼저 본�
      choke:['청진기','소지품','의사가 청진기 들고 다니는 게 그렇게 이상한가? 퇴근하고도 거는 건… 습관이에요.','7년 전 그날 이후, 청진기를 목에서 내리면 불안해진다.'],
      stab:['포장이 뜯긴 일회용 메스','자택 서랍','봉합 연습용이에요. 손이 굳으면 안 되거든요.','무료 진료에 쓰려고 병원 물품을 몰래 챙겨 나왔다. 명백한 규정 위반이다.'],
      drug:['병원 진정제 앰플 두 개','자택 냉장고','무료 진료소에 가져가려고요. 거긴 약이 늘 모자라니까.','병원 재고에서 빼돌렸다. 선의였지만, 불법이다.']},
-  g:{time:['21:31 퇴근 뒤 기록이 끊긴 병원 출입 기록','휴대폰','퇴근 기록 보면 되잖아요. 다 찍혀 있으니까. 그다음은 그냥 걸었어요.','21:31 퇴근 뒤로 교통카드 기록이 없다. 집으로 가는 버스를 타지 않았다. 그는 청솔빌딩 앞 버스정류장 벤치로 갔다.'],
-     motive:['명의 이전 영수증과 이자 계산 메모','자택','부모님 빚이에요. 내가 갚고 있고요. 그게 뭐.','메모 귀퉁이에 작게 적혀 있다. "언제 끝나."'],
+  g:{time:['21:31 퇴근 뒤 기록이 끊긴 병원 출입 기록','휴대폰','퇴근 기록 보면 되잖아요. 다 찍혀 있으니까. 그다음은 그냥 걸었어요.','21:31 퇴근 뒤로 교통카드 기록이 없다. 집으로 가는 버스를 타지 않았다. 그는 청솔빌딩 앞 버스정류장 벤치로 갔다.','21:31 퇴근 뒤로 아무 기록이 없다 · 집에 가는 버스도 타지 않았다'],
+     motive:['명의 이전 영수증과 이자 계산 메모','자택','부모님 빚이에요. 내가 갚고 있고요. 그게 뭐.','메모 귀퉁이에 작게 적혀 있다. "언제 끝나."','이자를 받는 사람 마정복 · 메모 귀퉁이에 "언제 끝나."'],
      decoy:["'올해의 친절 의사상' 상패",'진료실','친절해서 받은 상이래요. 웃기죠? 친절한 의사라니.','상을 받은 날은 작년 오늘, 그 남자의 기일이었다.']},
   alibi:{d1:'19:00~20:30  외래 진료를 마치고 병동 회진.',d2:'20:30~21:20  차트 정리. 21:15에 퇴근하려 했다.',
      mem:'21:15에 퇴근했다.',rec:'병원 출입 기록 21:31 퇴근',
@@ -644,8 +644,8 @@ clerk:{name:'편의점 야간 알바',concept:'복학을 기다리는 20대 휴�
      choke:['박스 묶는 비닐 끈 한 롤','직장 창고','박스 묶을 때 써요. 하루에 한 롤씩.','손님 없는 새벽엔 매듭을 묶었다 풀었다 하며 시간을 보낸다.'],
      stab:['박스 커터','조끼 주머니','물류 들어오면 박스를 수십 개 뜯어요.','날 끝이 부러져 있다. 바꿀 돈도 아까웠다.'],
      drug:['수면제','직장 사물함','밤에 일하고 낮에 자려면 이거 없으면 안 돼요.','엄마 이름으로 대신 처방받은 약이다.']},
-  g:{time:['"녹화 장애"가 적힌 근무 일지','직장','21시부터 아침 7시까지. 다 적혀 있어요. 녹화기는 원래 자주 고장 나요.','내부 CCTV는 21:40~22:28 "녹화 장애". 일지엔 그 시간에도 "근무 중"이라고 적었다. 장애는 매일 밤 같은 시간에 난다.'],
-     motive:['고무줄로 묶은 현금 47만 원','직장 사물함','월급날이었어요. 사장님이 현금으로 줘요.','절반은 빼돌린 재고를 판 돈이다.'],
+  g:{time:['"녹화 장애"가 적힌 근무 일지','직장','21시부터 아침 7시까지. 다 적혀 있어요. 녹화기는 원래 자주 고장 나요.','내부 CCTV는 21:40~22:28 "녹화 장애". 일지엔 그 시간에도 "근무 중"이라고 적었다. 장애는 매일 밤 같은 시간에 난다.','녹화 장애 21:40~22:28 · 사망 추정 시각과 거의 겹친다'],
+     motive:['고무줄로 묶은 현금 47만 원','직장 사물함','월급날이었어요. 사장님이 현금으로 줘요.','절반은 빼돌린 재고를 판 돈이다.','출처를 증명할 수 없는 현금 · 그날 밤 피해자의 금고에서 현금이 사라졌다'],
      decoy:['마정복 이름이 적힌 반품 택배','직장','택배 맡기는 단골이에요.','그날 밤 마정복은 오지 않았다. 9시에 오지 않은 건 처음이었다.']},
   alibi:{d1:'19:00~20:30  자취방에서 잤다.',d2:'20:30~21:20  21:00 출근, 교대.',
      mem:'손님이 없어서 계속 카운터에 있었다.',rec:'편의점 내부 CCTV 21:25~21:33 — 카운터가 비어 있음',
@@ -666,8 +666,8 @@ lawmaker:{name:'국회의원',concept:"청솔동 지역구 3선 의원. '서민 
      choke:['선거 현수막 고정용 노끈 뭉치','의원 사무실','현수막 걸 때 쓰던 겁니다. 선거철엔 몇 롤씩 쓰죠.',''],
      stab:['은도금 테이프 커팅 가위','차량','지역 행사 테이프 커팅용입니다. 일주일에 서너 번은 자르죠.','가위 케이스에 재개발 착공식 초대장이 끼워져 있다. 조합장 선출도 아직인데.'],
      drug:['혈압약과 신경안정제','자택','이 나이에 이 일 하면 다 먹습니다.','안정제는 비서 명의로 처방받았다.']},
-  g:{time:['차량 블랙박스 메모리카드','차량','제 차 블랙박스입니다. 얼마든지 보시지요.','21:40~22:30 구간만 지워져 있다.'],
-     motive:['재개발 조합 관련 비공개 문건','의원 사무실','지역 현안 검토 자료입니다.','여백에 메모가 있다. "마 조합장 되면 시공사 틀어짐."'],
+  g:{time:['차량 블랙박스 메모리카드','차량','제 차 블랙박스입니다. 얼마든지 보시지요.','21:40~22:30 구간만 지워져 있다.','21:40~22:30만 지워져 있다 · 사망 추정 시각과 정확히 같다'],
+     motive:['재개발 조합 관련 비공개 문건','의원 사무실','지역 현안 검토 자료입니다.','여백에 메모가 있다. "마 조합장 되면 시공사 틀어짐."','여백 메모 · "마 조합장 되면 시공사 틀어짐."'],
      decoy:['전통시장 앞치마','차량','시장 방문 때 입은 겁니다. 서민과 함께해야죠.','사진 찍을 때만 입고 바로 벗는다.']},
   alibi:{d1:'19:00~20:30  청솔동 복지관에서 주민 간담회.',
      d2:'20:30~21:20  1층 해장국집에서 지역 유지들과 식사. 20:35 마정복이 테이블로 와서 인사했다. "의원님, 그 건 잊지 마시고요." 사진도 찍혔다.',
@@ -689,8 +689,8 @@ gangster:{name:'조폭',concept:'청솔동 일대 조직의 중간 간부. 험�
      choke:['케이블 타이 한 봉지','차량','짐 정리할 때 쓰는 거다.','수금 갈 때 겁주는 용도. 실제로 써본 적은 한 번도 없다.'],
      stab:['잭나이프','소지품','칼 하나 없이 이 바닥에서 어떻게 살아.','녹이 슬어 있다. 한 번도 펴본 적이 없다. 어머니가 무섭다고 해서.'],
      drug:['수면제와 진통제','자택','허리 다쳐서. 일하다.','어머니 약이다. 노점에서 쓰러진 뒤 처방받은 약을 그가 대신 타다 놓았다.']},
-  g:{time:['청솔빌딩 앞 주유소 영수증','차량','기름 넣었다. 그게 다야.','21:32 결제. 주유소는 청솔빌딩 바로 맞은편이다. 그 뒤 차는 역 쪽 골목에 한 시간 가까이 세워져 있었다. 리어카를 미느라.'],
-     motive:['수금 명단','차량','아저씨 심부름한 거야. 수수료 받고.','명단 중 두 집은 그가 몰래 이자를 대신 메꿔줬다.'],
+  g:{time:['청솔빌딩 앞 주유소 영수증','차량','기름 넣었다. 그게 다야.','21:32 결제. 주유소는 청솔빌딩 바로 맞은편이다. 그 뒤 차는 역 쪽 골목에 한 시간 가까이 세워져 있었다. 리어카를 미느라.','21:32 결제 · 청솔빌딩 바로 맞은편 주유소'],
+     motive:['수금 명단','차량','아저씨 심부름한 거야. 수수료 받고.','모자란 400만 원은 두 집 몫이다. 받지 못한 게 아니라, 받지 않았다. 다음 달에 자기 돈으로 메꿀 생각이었다.','합계가 마정복 장부보다 400만 원 모자라다 · 그날 밤 피해자의 금고에서 현금이 사라졌다'],
      decoy:['식은 붕어빵 봉지','차량','…배고파서 샀다.','어머니 노점의 마지막 붕어빵이다.']},
   alibi:{d1:'19:00~20:30  청솔동 일대 세 집 수금.',d2:'20:30~21:20  조직 사무실에 들러 수금한 돈을 넘겼다.',
      mem:'21:10쯤 주유하고 바로 갔다.',rec:'주유 결제 21:32',
@@ -711,8 +711,8 @@ thief:{name:'도둑',concept:"빈집털이 전문, 전과 2범. 능글맞고 말
      choke:['등산용 로프','배낭','등산 좋아해.','2층 창문으로 내려올 때 쓴다.'],
      stab:['유리 커터','배낭','유리 공예가 취미라.','창문용이다.'],
      drug:['수면제를 바른 육포','배낭','우리 집 개 간식이야.','남의 집 개를 재울 때 쓴다. 다치지 않을 만큼만.']},
-  g:{time:['10분 빠르게 맞춰 둔 손목시계','소지품','시계가 좀 빨라. 원래 그래.','일부러 맞춰둔 것이다. 작업할 땐 늘 10분 여유 있게 빠져나온다. 그가 말하는 시각은 전부 이 시계 기준이라, 진짜 시각보다 10분씩 빠르다.'],
-     motive:['금고 카탈로그','자택','중고로 금고 하나 사려고.','마정복 금고와 같은 모델에 동그라미가 쳐져 있다. 정말로 자기 집에 둘 금고를 알아보던 중이었다. 도둑이라, 도둑이 무섭다.'],
+  g:{time:['10분 빠르게 맞춰 둔 손목시계','소지품','시계가 좀 빨라. 원래 그래.','일부러 맞춰둔 것이다. 작업할 땐 늘 10분 여유 있게 빠져나온다. 그가 말하는 시각은 전부 이 시계 기준이라, 진짜 시각보다 10분씩 빠르다.','일부러 10분 빠르게 맞춰 두었다 · 그가 말하는 시각은 전부 이 시계 기준이다'],
+     motive:['금고 카탈로그','자택','중고로 금고 하나 사려고.','마정복 금고와 같은 모델에 동그라미가 쳐져 있다. 정말로 자기 집에 둘 금고를 알아보던 중이었다. 도둑이라, 도둑이 무섭다.','피해자 사무실 금고와 같은 모델에 동그라미'],
      decoy:['낡은 돌반지','주머니','…주웠어.','훔친 물건 중 이것만 팔리지 않았다.']},
   alibi:{d1:'19:00~20:30  PC방.',d2:'20:30~21:20  구멍가게 앞 평상에서 막걸리 한 병.',
      mem:'21:30쯤 큰길로 해서 집에 갔다.',rec:'인력사무소 외부 CCTV 21:33 — 인력사무소 뒷골목으로 들어가는 모습',
@@ -732,7 +732,7 @@ const JOB_KEYS = Object.keys(JOBS);
 /* 아이템 객체 만들기 */
 function mkItem(jobId,slot){
   const j=JOBS[jobId], a=(j.w[slot]||j.g[slot]);
-  return {k:jobId+'_'+slot,name:a[0],place:a[1],say:a[2],secret:a[3]||'',src:j.name,photo:jobId+'_'+slot,kind:j.w[slot]?'weapon':slot};
+  return {k:jobId+'_'+slot,name:a[0],place:a[1],say:a[2],secret:a[3]||'',sus:a[4]||'',src:j.name,photo:jobId+'_'+slot,kind:j.w[slot]?'weapon':slot};
 }
 function poolAll(){const L=[];JOB_KEYS.forEach(id=>{CAUSE_KEYS.forEach(c=>L.push(mkItem(id,c)));['time','motive','decoy'].forEach(s=>L.push(mkItem(id,s)));});return L;}
 
@@ -796,6 +796,8 @@ const RP=c=>`${ROOT}/rooms/${c}`, LP=c=>`${ROOT}/live/${c}`;
    nomafia/logs/*               끝난 판마다 한 줄 요약 (대화 내용은 저장하지 않음)
    --------------------------------------------------------- */
 const STATP=`${ROOT}/stats`, LOGP=`${ROOT}/logs`;
+/* '였다/이었다': 받침 있으면 '이었다' */
+function copula(w){const c=String(w||'').trim().slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?'이었다':'였다';}
 function kst(){const d=new Date(Date.now()+9*3600e3);return {day:d.toISOString().slice(0,10),hour:d.getUTCHours()};}
 function bump(path,n=1){try{const r=NET.inc(`${STATP}/${path}`,n);r&&r.catch&&r.catch(()=>{});}catch(e){}}
 function statAll(keys,n=1){const k=kst();keys.forEach(x=>{bump('total/'+x,n);bump(`daily/${k.day}/${x}`,n);});}
@@ -1349,7 +1351,8 @@ function itemCardHTML(it,i,edit){
   const real=it.real?`<div><b>실제로 사용한 흉기다.</b></div>`:'';
   const cc=CAT_OF(it),cat=cc>=0?' · '+CATS_S[cc]:'';
   const ed=edit&&!own&&it.kind!=='evidence'&&(isStory()?it.secret:true)?(isStory()?cuBox(it.k,'이 물건을 왜 지니고 있었는지, 당신의 캐릭터식으로. 비워 두면 위 비설이 조서에 실립니다.'):cuBox(it.k,'이 물건을 왜 지니고 있었는지, 당신의 캐릭터식으로. 적어 두면 조서에 그대로 실립니다.','사연 적기')):'';
-  return `<div class="itemCard"><div class="phSlot" data-ph="${esc(it.photo)}" data-kind="${it.kind}" data-tag="${i+1}"></div><div class="t"><b>${esc(it.name)}</b> <span class="sub">· ${esc(it.place)}${cat}</span>${real}${say}${sec}${ed}</div></div>`;
+  const su=(susOf(it)?`<div class="sus">수상한 점 · ${esc(susOf(it))} <span class="grey" style="font-weight:400">(상대에게도 보입니다)</span></div>`:'')+(sus2Of(it).length?`<div class="sus2b">자세히 보면 · ${sus2Of(it).map(esc).join(' / ')}</div>`:'');
+  return `<div class="itemCard"><div class="phSlot" data-ph="${esc(it.photo)}" data-kind="${it.kind}" data-tag="${i+1}"></div><div class="t"><b>${esc(it.name)}</b> <span class="sub">· ${esc(it.place)}${cat}</span>${su}${real}${say}${sec}${ed}</div></div>`;
 }
 function fillPhotos(root){root.querySelectorAll('.phSlot').forEach(el=>{if(el.firstChild)return;el.appendChild(photoEl(el.dataset.ph,el.dataset.kind,el.dataset.tag?'#'+el.dataset.tag:''));});}
 function renderBook(root,inModal){
@@ -1409,13 +1412,18 @@ function judge(it,v,why){NET.update(RP(S.code)+'/inter/'+S.opp+'/'+it.k,why?{v,v
 function stateBadge(who,it){if(it.kind==='evidence')return ['비밀',''];const q=IT(who,it.k),mine=who===S.me;
   if(!q)return ['',''];if(!q.text&&!q.v)return [mine?'추궁당함':'해명 대기','hot'];
   if(!q.v)return [mine?'해명함':'판정 필요',mine?'':'hot'];return [q.v==='believe'?'믿음':'의심',q.v==='believe'?'':'dark'];}
+/* 자세히 보면 드러나는 수상한 점 (물건 창에서만, 물건당 2개) */
+const SUS2={"neet_blunt": ["부러진 끝이 쪼개져 있다 · 무언가를 세게 내리친 흔적", "도둑이 들었다면서, 신고 기록은 없다"], "neet_choke": ["버클 근처 가죽이 심하게 늘어나 있다 · 무언가를 세게 조인 흔적", "정장은 한 벌도 없다"], "neet_stab": ["칼날만 일부러 부러뜨린 흔적", "부러진 날은 어디에도 없다"], "neet_drug": ["한 통이 거의 비어 있다", "몇 년째 같은 약 · 처방 용량이 계속 늘었다"], "neet_time": ["본인은 20:40에 한 번 갔다고 했다 · 이 영수증은 21:34", "산 건 소주 2병 · 비 오는 밤인데 우산 결제는 없다"], "neet_motive": ["코피라기엔 피가 너무 넓게 번져 있다", "손을 감싸 묶었던 매듭 자국이 남아 있다"], "rider_blunt": ["손잡이에 정비소 이름이 새겨져 있다 · 그의 것이 아니다", "턱 부분에 묵직한 충격 자국"], "rider_choke": ["두 줄의 색이 다르다 · 한 줄은 다른 오토바이의 것", "끝 고리가 늘어나 있다"], "rider_stab": ["손잡이에 지금은 없는 가게 이름이 새겨져 있다", "날이 새것으로 갈려 있다"], "rider_drug": ["처방전이 없다", "정량의 두 배 속도로 비어 있다"], "rider_time": ["21:31 청솔빌딩 해장국 픽업 · 배달 완료는 한 시간 뒤", "콜이 끊긴 건 앱 오류가 아니다 · 기록상 직접 오프라인으로 돌렸다"], "rider_motive": ["문자를 받은 날 오후, 30만 원 할부 결제", "마정복에게 보낸 답장은 없다"], "office_blunt": ["모서리가 깨져 있다 · 무언가에 세게 부딪힌 흔적", "깨진 조각 하나가 없다"], "office_choke": ["한쪽 끝이 고리 모양으로 묶여 있다", "회사 비품 반출 기록이 없다"], "office_stab": ["손잡이에 그의 이니셜 · 누군가에게 선물받은 물건", "우편물용치곤 끝이 날카롭다"], "office_drug": ["매달 빠짐없이 처방받았다", "낱알 포장이 한 줄씩 통째로 뜯겨 있다"], "office_time": ["본인은 21:40쯤 내렸다고 했다 · 기록은 21:28", "청솔동역에서 나간 뒤 다시 탄 기록이 없다"], "office_motive": ["서명 필체가 그의 다른 서명과 다르다", "수없이 접었다 편 흔적으로 종이가 닳아 있다"], "doctor_blunt": ["커피 냄새가 아니다 · 술 냄새가 난다", "바닥이 찌그러져 있다"], "doctor_choke": ["퇴근한 뒤에도 목에 걸려 있었다", "고무관 한쪽이 길게 늘어나 있다"], "doctor_stab": ["병원 재고 번호가 찍혀 있다 · 반출 기록은 없다", "포장이 뜯겨 있고 날 하나가 비어 있다"], "doctor_drug": ["병원 재고 번호가 찍혀 있다 · 반출 기록은 없다", "주사기도 함께 들어 있다"], "doctor_time": ["본인은 21:15에 퇴근했다고 했다 · 기록은 21:31", "22:40 막차도 타지 않았다"], "doctor_motive": ["숫자를 몇 번이나 고쳐 쓴 흔적", "몇 년째 이자만 냈다 · 원금은 그대로다"], "clerk_blunt": ["안전핀이 빠져 있다", "바닥 모서리가 찌그러져 있다"], "clerk_choke": ["여기저기 매듭을 묶었다 푼 자국", "한 롤이라기엔 너무 많이 줄어 있다"], "clerk_stab": ["날 끝이 부러져 있다 · 부러진 조각은 없다", "손잡이에 닦아 낸 얼룩"], "clerk_drug": ["처방 이름이 본인이 아니다", "낱알이 여러 개 비어 있다"], "clerk_time": ["장애가 난 시간에도 일지엔 \"근무 중\"", "녹화 장애는 매일 밤 같은 시간에 난다"], "clerk_motive": ["월급이라기엔 지폐가 구겨지고 제각각이다", "급여 명세서는 없다"], "lawmaker_blunt": ["그립에 금이 가 있다 · 세게 휘두른 흔적", "그 주말 라운딩 예약 기록은 없다"], "lawmaker_choke": ["선거는 끝난 지 오래다", "한 롤이 거의 다 쓰였다"], "lawmaker_stab": ["케이스에 재개발 착공식 초대장 · 조합장 선출도 아직이다", "테이프 커팅용이라면서 날에 테이프 자국이 없다"], "lawmaker_drug": ["안정제의 처방 명의가 비서다", "안정제가 처방보다 빨리 줄었다"], "lawmaker_time": ["지울 수 있는 사람은 차 키를 가진 사람뿐이다", "지워지기 직전 마지막 영상 · 청솔빌딩 옆 공영주차장 진입"], "lawmaker_motive": ["\"비공개\" 도장 · 의원실 밖으로 나오면 안 되는 문서", "마정복 이름에 빨간 줄이 그어져 있다"], "gangster_blunt": ["트렁크 맨 안쪽, 담요에 싸서 숨겨져 있었다", "못 끝마다 검붉은 얼룩"], "gangster_choke": ["굵은 산업용 · 짐 정리용치곤 지나치게 튼튼하다", "수금 가방과 같은 칸에 들어 있었다"], "gangster_stab": ["칼날 틈에 검붉은 얼룩", "늘 몸에 지니고 다닌다"], "gangster_drug": ["처방 이름이 본인이 아니다", "허리를 다쳤다면서 병원 기록이 없다"], "gangster_time": ["본인은 21:10에 주유했다고 했다 · 결제는 21:32", "결제 뒤 한 시간 가까이 차의 행방이 비어 있다"], "gangster_motive": ["다섯 집 중 두 집 금액이 마정복 장부와 다르다", "\"외주\"라면서 마정복 장부엔 매달 그의 이름이 있다"], "thief_blunt": ["끝이 휘어 있다 · 무언가를 억지로 비튼 흔적", "공사장 일을 한다면서 일당 기록이 없다"], "thief_choke": ["젖어 있다 · 그날 밤 비가 왔다", "끝에 단단한 매듭 고리"], "thief_stab": ["날에 유리 가루가 묻어 있다 · 최근에 썼다", "집에 유리 공예품은 하나도 없다"], "thief_drug": ["육포에 하얀 가루가 발려 있다", "그의 집에는 개가 없다"], "thief_time": ["그가 말한 \"21:30쯤\"은 실제로 21:20이다", "CCTV 21:33 · 그는 큰길이 아니라 뒷골목에 있었다"], "thief_motive": ["피해자 금고의 잠금 방식 페이지가 접혀 있다", "지난달 마정복과 대금 문제로 크게 다퉜다"]};
+const sus2Of=it=>(it&&SUS2[it.k])||[];
+/* 수상한 점: 카드 위에 드러나는 미끼 한 줄 (사실만). 흉기는 사인과 같은 종류일 때 자동 */
+function susOf(it){if(!it)return '';if(it.kind==='weapon'){const c=setup().cause;return c&&it.k.endsWith('_'+c)?'사인과 같은 종류의 흉기':'';}return it.sus||'';}
 function renderItems(){
   const who=S.itemTab==='mine'?S.me:S.opp,its=myItems(who);
   const sig=who+JSON.stringify(its.map(x=>x.k))+JSON.stringify((S.room.inter&&S.room.inter[who])||{});if(sig===itemSig)return;itemSig=sig;
   const row=$('itemRow');row.innerHTML='';
   its.forEach((it,i)=>{const d=document.createElement('div');d.className='item';const c=CAT_OF(it),[bt,bc]=stateBadge(who,it);
     d.appendChild(photoEl(it.photo,it.kind,(who==='A'?'A':'B')+'-'+(i+1)));
-    d.insertAdjacentHTML('beforeend',`<div class="nm">${esc(it.name)}</div><div class="pl">${c>=0?'<b>'+CATS_S[c]+'</b> · ':''}${esc(it.place)}</div>${bt?`<span class="badge ${bc}">${bt}</span>`:''}`);
+    d.insertAdjacentHTML('beforeend',`<div class="nm">${esc(it.name)}</div><div class="pl">${c>=0?'<b>'+CATS_S[c]+'</b> · ':''}${esc(it.place)}</div>${susOf(it)?`<div class="sus">${esc(susOf(it))}</div>`:''}${bt?`<span class="badge ${bc}">${bt}</span>`:''}`);
     d.onclick=()=>openItem(who,it,i);row.appendChild(d);});
 }
 const MINE_LB='<span class="mine">나만 아는 정보입니다</span>';
@@ -1423,7 +1431,7 @@ function openItem(who,it,i){
   sfx.pick();setAct('item');
   const mine=who===S.me,own=it.kind==='clue'||it.kind==='trace',q=IT(who,it.k),c=CAT_OF(it);let btns='';
   S.cnt=q&&!q.text&&!q.v?{owner:who,k:it.k}:null;
-  let h=`<div class="mItem"><div id="mPh"></div><div style="flex:1"><h2>${esc(it.name)}</h2><div class="sub">${c>=0?CATS[c]+' · ':''}${mine?'내 앞의 물품':'상대 앞의 물품'} · 발견 장소: ${esc(it.place)}</div>`;
+  let h=`<div class="mItem"><div id="mPh"></div><div style="flex:1"><h2>${esc(it.name)}</h2><div class="sub">${c>=0?CATS[c]+' · ':''}${mine?'내 앞의 물품':'상대 앞의 물품'} · 발견 장소: ${esc(it.place)}</div>${(susOf(it)||sus2Of(it).length)?`<div class="susBox">${susOf(it)?`<b>수상한 점</b> ${esc(susOf(it))}`:''}${sus2Of(it).length?`<div class="sus2"><div class="lb">자세히 보니</div><ul>${sus2Of(it).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${mine?'<div class="grey" style="margin-top:3px;font-weight:400">상대에게도 그대로 보입니다.</div>':''}</div>`:''}`;
   const askBox=q&&q.ask?`<div class="box"><div class="lb">${mine?'상대의 추궁':'내가 던진 추궁'}</div>"${esc(q.ask)}"</div>`:'';
   if(it.kind==='evidence')h+=`<div class="box"><div class="lb">털어놓은 증거</div>${esc(it.secret)}</div>`;
   else if(mine){
@@ -1795,13 +1803,13 @@ function buildReport(){
   const grp=(th,rows)=>rows.length?rows.map((x,i)=>`<tr>${i?'':`<th rowspan="${rows.length}">${th}</th>`}<td class="k">${x[0]}</td><td>${x[1]}</td></tr>`).join(''):one(th,'—');
   const timed=lines=>lines.flatMap(l=>String(l).split(/(?<=[.!?"”'])\s+(?=\d{1,2}:\d{2}\s)/)).map(l=>{const [a,b]=tSplit(l);return [esc(a),esc(b)];});
   if(oc.C){const C=oc.C,w=myItems(C).find(x=>x.real);
-    truth=`<div class="sec">1. 진범</div><p><b>이번 판에는 진범이 있었다.</b> 진범은 ${esc(pName(C))}(${esc(jobName(C))})였다.</p>
+    truth=`<div class="sec">1. 진범</div><p><b>이번 판에는 진범이 있었다.</b> 진범은 ${esc(pName(C))}(${esc(jobName(C))})${copula(jobName(C))}.</p>
       <table>${grp('그날 밤',[['21:50','뒷계단으로 2층에 올라갔다.'],['22:00',`${esc(w?w.name:'흉기')}${w?pj(w.name,'으로/로'):'로'} 마정복을 죽이고 금고의 현금을 챙겼다.`],['22:20',`뒷계단으로 내려와 뒷골목으로 달아났다. 그때 ${esc(su.trace.item)}${pj(su.trace.item,'을/를')} 남겼다.`]])}
       ${grp('무고한 쪽의 기억',timed([memoryLine(C==='A'?'B':'A')]).map(x=>[x[0],x[1].replace(/^,\s*/,'')]))}</table>`;
   }else{const pk=['A','B'].find(w=>su.role[w]==='pickup'),wt=['A','B'].find(w=>su.role[w]==='witness'),where=w=>su.place[w]||(su.role[w]==='pickup'?'뒷계단 근처':'골목 어귀');
     truth=`<div class="sec">1. 진범</div><p><b>두 피의자는 모두 무고했다.</b> 범인은 처음부터 이 방에 없었다.</p>
       <table>${one('진범',esc(cause.culprit))}${one('동기',esc(cause.motive))}${grp('그날 밤',timed(cause.story))}
-      ${grp('도주 경로',[['22:18',`진범은 뒷계단으로 내려와 ${esc(where(pk))}에서 ${esc(pName(pk))}${pj(pName(pk),'과/와')} 부딪혀 ${esc(cl.item)}${pj(cl.item,'을/를')} 떨어뜨렸다.`],['22:22',`${esc(where(wt))} 앞을 지나 사라졌다. ${esc(pName(wt))}${pj(pName(wt),'이/가')} 본 것은 ${esc(cl.trait)}였다.`]])}</table>`;}
+      ${grp('도주 경로',[['22:18',`진범은 뒷계단으로 내려와 ${esc(where(pk))}에서 ${esc(pName(pk))}${pj(pName(pk),'과/와')} 부딪혀 ${esc(cl.item)}${pj(cl.item,'을/를')} 떨어뜨렸다.`],['22:22',`${esc(where(wt))} 앞을 지나 사라졌다. ${esc(pName(wt))}${pj(pName(wt),'이/가')} 본 것은 ${esc(cl.trait)}${copula(cl.trait)}.`]])}</table>`;}
   const perPlayer=(w,n)=>{
     if(isStory()){const j=JOBS[P(w).job];
       const cu=cuGet(w),own=t=>`${esc(t).replace(/\n/g,'<br>')} <span class="mini">본인 진술</span>`,inter=(r.inter&&r.inter[w])||{};
