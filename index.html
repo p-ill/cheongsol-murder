@@ -86,6 +86,7 @@ h3{font-size:15px;font-weight:800;margin:16px 0 6px}
 .mode button small{display:block;font-weight:500;font-size:12px;opacity:.75}
 #sndBtn{position:fixed;top:10px;right:10px;z-index:96;font-size:12px;padding:5px 10px;background:rgba(0,0,0,.6);border:1px solid #555;color:#ddd}
 .credit{position:fixed;right:10px;bottom:6px;font-size:11px;color:#777;z-index:91}
+#localNote.net{display:block!important;color:#c9a227}
 #localNote{position:fixed;left:10px;bottom:6px;font-size:11px;color:#888;z-index:91;max-width:70vw}
 
 /* 타이틀 */
@@ -696,7 +697,7 @@ function makeFirebaseNet(){
   const db=firebase.database(); let offset=0;
   db.ref('.info/serverTimeOffset').on('value',s=>offset=s.val()||0);
   return {mode:'firebase', now:()=>Date.now()+offset,
-    get:p=>db.ref(p).get().then(s=>s.val()),
+    get:p=>db.ref(p).once('value').then(s=>s.val()),
     set:(p,v)=>db.ref(p).set(v), update:(p,v)=>db.ref(p).update(v),
     push:(p,v)=>db.ref(p).push(v), remove:p=>db.ref(p).remove(),
     on:(p,cb)=>{const r=db.ref(p);const h=r.on('value',s=>cb(s.val()));return()=>r.off('value',h)},
@@ -725,8 +726,12 @@ function makeLocalNet(){
     txn:async(p,fn)=>{const d=load();const v=fn(getAt(d,p));if(v!==undefined){setAt(d,p,v);save(d)}},
     inc:async(p,n)=>{const d=load();setAt(d,p,(getAt(d,p)||0)+n);save(d)}};
 }
-const NET = FIREBASE_CONFIG ? makeFirebaseNet() : makeLocalNet();
-if(NET.mode==='local') document.getElementById('localNote').textContent='로컬 테스트 모드 · 같은 브라우저 탭 두 개로 테스트할 수 있어요';
+const NET = (FIREBASE_CONFIG&&window.firebase) ? makeFirebaseNet() : makeLocalNet();
+if(FIREBASE_CONFIG&&!window.firebase)setTimeout(()=>{const ln=document.getElementById('localNote');ln.classList.add('net');ln.textContent='서버 스크립트를 불러오지 못했어요. 광고 차단을 끄거나 새로고침해 주세요.';},0);
+if(NET.mode==='local'&&!FIREBASE_CONFIG) document.getElementById('localNote').textContent='로컬 테스트 모드 · 같은 브라우저 탭 두 개로 테스트할 수 있어요';
+else{const ln=document.getElementById('localNote');ln.textContent='서버 연결 중…';ln.classList.add('net');
+  try{firebase.database().ref('.info/connected').on('value',s=>{S.online=!!s.val();ln.textContent=S.online?'':'서버 연결 중… 계속 이 상태면 새로고침해 주세요';});}catch(e){ln.textContent='서버 연결 오류: '+e.message;}}
+window.addEventListener('unhandledrejection',e=>{const m=String(e.reason&&(e.reason.message||e.reason)||'');if(/permission|offline|denied|network|firebase/i.test(m))toast('연결 오류: '+m.slice(0,80));});
 const RP=c=>`${ROOT}/rooms/${c}`, LP=c=>`${ROOT}/live/${c}`;
 /* ---------------------------------------------------------
    비공개 통계 (Firebase 콘솔에서만 확인 · 게임 화면엔 안 보임)
@@ -1009,14 +1014,14 @@ function renderTitle(){
     <input id="nameIn" maxlength="10" placeholder="이름 (최대 10자)" value="${esc(nm)}">
     <button id="joinBtn" class="bigBtn">방 참가</button>${foot}
     <div style="text-align:center"><button id="newRoom" class="link">새로 방 만들기</button></div>${tw}`;
-    $('joinBtn').onclick=()=>joinRoom(qs);
+    $('joinBtn').onclick=()=>joinRoom(qs).catch(e=>toast('참가하지 못했어요: '+(e&&e.message||e)));
     $('newRoom').onclick=()=>{history.replaceState(null,'',location.pathname);location.reload();};
   }else{$('titleCard').innerHTML=`<input id="nameIn" maxlength="10" placeholder="이름 (최대 10자)" value="${esc(nm)}">
     <button id="createBtn" class="bigBtn">방 만들기</button>
     <div class="limitSel"><span>심문 시간</span>${[15,25,40].map(m=>`<button data-lim="${m}" class="${(S.limitSel||15)===m?'on':''}">${m}분</button>`).join('')}</div>
     <div class="row"><input id="codeIn" maxlength="4" placeholder="방 코드" style="text-transform:uppercase"><button id="joinBtn2">참가</button></div>${foot}${tw}`;
     document.querySelectorAll('[data-lim]').forEach(b=>b.onclick=()=>{S.limitSel=+b.dataset.lim;document.querySelectorAll('[data-lim]').forEach(x=>x.classList.toggle('on',x===b));});
-    $('createBtn').onclick=createRoom;$('joinBtn2').onclick=()=>joinRoom($('codeIn').value.trim().toUpperCase());}
+    $('createBtn').onclick=()=>createRoom().catch(e=>toast('방을 만들지 못했어요: '+(e&&e.message||e)));$('joinBtn2').onclick=()=>joinRoom($('codeIn').value.trim().toUpperCase()).catch(e=>toast('참가하지 못했어요: '+(e&&e.message||e)));}
   $('howBtn').onclick=()=>openHow(0);
   function openHow(tab){modal(`<h2>게임 방법</h2><div class="tabs"><button data-hw="0" class="${tab?'':'on'}">화면 안내</button><button data-hw="1" class="${tab?'on':''}">규칙</button></div>${tab?rulesHTML():guideHTML()}${closeBtn()}`);wireGuide($('modal'));$('modal').querySelectorAll('[data-hw]').forEach(b=>b.onclick=()=>openHow(+b.dataset.hw));}
   $('docBtn').onclick=openDoc;
