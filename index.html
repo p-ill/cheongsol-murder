@@ -814,7 +814,7 @@ const skey=t=>String(t).replace(/[.#$\[\]\/]/g,'_').slice(0,40)||'_';
 function statEnd(e,oc){
   if(!isHost()||S.statDone)return;S.statDone=true;
   try{const r=S.room,su=setup(),k=kst(),story=r.mode!=='free',inter=r.inter||{};
-    statAll(['finished']);bump('endings/'+oc.key);bump('endType/'+(e.type==='kill'&&e.rash?'rashKill':e.type));
+    statAll(['finished']);if(r.random)statAll(['randomFinished']);bump('endings/'+oc.key);bump('endType/'+(e.type==='kill'&&e.rash?'rashKill':e.type));
     let asks=0,bel=0,dou=0,sil=0;['A','B'].forEach(w=>Object.values(inter[w]||{}).forEach(q=>{asks++;if(q.v==='believe')bel++;else if(q.v==='doubt'&&q.text)dou++;else if(q.v)sil++;}));
     const rev=Object.keys(r.revealed||{}).length,cu=['A','B'].filter(w=>{const c=P(w).cu;return c&&(c.sec||Object.values(c.it||{}).some(Boolean));}).length;
     const chats=chatArr().filter(m=>m.from!=='sys').length,dur=r.startAt?Math.round(((r.end&&r.end.at)||NET.now())-r.startAt)/1000|0:0;
@@ -825,7 +825,7 @@ function statEnd(e,oc){
     NET.push(LOGP,{t:NET.now(),day:k.day,hour:k.hour,mode:r.mode,round:r.round||0,
       jobs:story?[P('A').job||'',P('B').job||'']:[P('A').jobText||'',P('B').jobText||''],
       cause:su.cause||'',culprit:story?'':(su.culprit||'none'),ending:oc.key,type:e.type,rash:!!e.rash,
-      limitMin:Math.round((r.limit||LIMIT)/60000),checkSec:r.checkAt&&r.startAt?Math.round((r.startAt-r.checkAt)/1000):null,totalSec:r.checkAt?Math.round((NET.now()-r.checkAt)/1000):null,
+      random:!!r.random,limitMin:Math.round((r.limit||LIMIT)/60000),checkSec:r.checkAt&&r.startAt?Math.round((r.startAt-r.checkAt)/1000):null,totalSec:r.checkAt?Math.round((NET.now()-r.checkAt)/1000):null,
       sec:dur,asks,believe:bel,doubt:dou,silent:sil,revealed:rev,alibiShared:Object.keys(r.alibiShared||{}).length,
       joint:!!r.joint,chats,cuUsed:cu});
   }catch(err){}
@@ -1269,7 +1269,7 @@ function renderSelect(){
    ========================================================= */
 function doSetup(room){
   const cause=pick(CAUSE_KEYS),variant=Math.random()*2|0;
-  try{statAll(['games']);statAll(['players'],2);bump('mode/'+(room.mode||'story'));bump('causes/'+cause);
+  try{statAll(['games']);statAll(['players'],2);if(room.random)statAll(['randomGames']);bump('mode/'+(room.mode||'story'));bump('causes/'+cause);
     if(room.mode==='free'){['A','B'].forEach(r=>{const j=(room.players[r].jobText||'').trim();NET.push(STATP+'/freeJobs',{job:j,t:NET.now(),day:kst().day});});}
     else{const ids=['A','B'].map(r=>room.players[r].job);ids.forEach(id=>bump('jobs/'+skey(id)));bump('combos/'+ids.map(skey).sort().join('+'));}}catch(e){}
   const su={cause,variant,items:{},role:{},culprit:null,place:{},secret:{},trace:null,jointOpts:[]};
