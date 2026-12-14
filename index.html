@@ -1027,8 +1027,8 @@ window.addEventListener('mousemove',e=>{updPtr(e.clientX,e.clientY);WX=e.clientX
 view.addEventListener('touchstart',e=>{const p=e.touches[0];if(p)updPtr(p.clientX,p.clientY)},{passive:true});
 view.addEventListener('touchmove',e=>{const p=e.touches[0];if(p)updPtr(p.clientX,p.clientY);},{passive:true});
 let liveLast=0,liveSig='';
-function sendLive(){if(!S.code||!S.me)return;const n=performance.now();if(n-liveLast<140)return;
-  const ty=Date.now()<S.typingUntil?1:0,sig=S.act+'|'+ty;if(sig===liveSig&&n-liveLast<3000)return;liveSig=sig;liveLast=n;
+function sendLive(){if(!S.code||!S.me)return;const n=performance.now();if(n-liveLast<800)return;
+  const ty=Date.now()<S.typingUntil?1:0,sig=S.act+'|'+ty;if(sig===liveSig&&n-liveLast<15000)return;liveSig=sig;liveLast=n;
   NET.set(LP(S.code)+'/'+S.me,{a:S.act,ty,t:NET.now()});}
 function setAct(a){if(a==='gun'&&S.act!=='gun')S.gunAt=performance.now();S.act=a;liveLast=0;}
 
