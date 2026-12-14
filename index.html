@@ -816,9 +816,11 @@ function statEnd(e,oc){
     bump('behavior/asks',asks);bump('behavior/believe',bel);bump('behavior/doubt',dou);bump('behavior/silentOrTimeout',sil);
     bump('behavior/revealed',rev);bump('behavior/alibiShared',Object.keys(r.alibiShared||{}).length);bump('behavior/chats',chats);
     if(r.joint)bump('behavior/jointUsed');if(cu)statAll(['cuUsed'],cu);bump('behavior/playSeconds',dur);
+    {const lm=Math.round((r.limit||LIMIT)/60000);bump(`time/limit${lm}/games`);bump(`time/limit${lm}/playSeconds`,dur);if(r.checkAt&&r.startAt)bump('time/checkSeconds',Math.round((r.startAt-r.checkAt)/1000));}
     NET.push(LOGP,{t:NET.now(),day:k.day,hour:k.hour,mode:r.mode,round:r.round||0,
       jobs:story?[P('A').job||'',P('B').job||'']:[P('A').jobText||'',P('B').jobText||''],
       cause:su.cause||'',culprit:story?'':(su.culprit||'none'),ending:oc.key,type:e.type,rash:!!e.rash,
+      limitMin:Math.round((r.limit||LIMIT)/60000),checkSec:r.checkAt&&r.startAt?Math.round((r.startAt-r.checkAt)/1000):null,totalSec:r.checkAt?Math.round((NET.now()-r.checkAt)/1000):null,
       sec:dur,asks,believe:bel,doubt:dou,silent:sil,revealed:rev,alibiShared:Object.keys(r.alibiShared||{}).length,
       joint:!!r.joint,chats,cuUsed:cu});
   }catch(err){}
@@ -1237,7 +1239,7 @@ function doSetup(room){
       su.items[r]=its;});
     su.jointOpts=culprit?shuffle(TRACES.map(t=>t.trait)):shuffle(CAUSE_KEYS.map(k=>CAUSES[k].clues[variant].trait));
   }
-  NET.update(RP(S.code),{setup:su,turn:pick(['A','B']),status:'check',checkEndAt:NET.now()+(room.mode==='free'?CHECK_FREE:CHECK)});
+  NET.update(RP(S.code),{setup:su,turn:pick(['A','B']),status:'check',checkAt:NET.now(),checkEndAt:NET.now()+(room.mode==='free'?CHECK_FREE:CHECK)});
 }
 function memoryLine(r){
   const su=setup(),cl=CAUSES[su.cause].clues[su.variant],role=su.role[r],pl=su.place[r],where=pl?`${pl}. `:'';
@@ -1563,7 +1565,8 @@ function saveMemo(){if($('snote'))S.memo.note=$('snote').value;S.memoLoaded=true
 
 /* 총 */
 function doubtsOn(w){const m=(S.room&&S.room.inter&&S.room.inter[w])||{};return Object.values(m).filter(q=>q&&(q.v==='doubt'||q.v==='silent')).length;}
-function beliefsBy(w){const tg=w==='A'?'B':'A',m=(S.room&&S.room.inter&&S.room.inter[tg])||{};return Object.values(m).filter(q=>q&&q.v==='believe').length;}
+/* 진술 대조용 믿음 수: 주운 물건(단서)·털어놓은 증거는 빼고 센다 */
+function beliefsBy(w){const tg=w==='A'?'B':'A',m=(S.room&&S.room.inter&&S.room.inter[tg])||{};return Object.entries(m).filter(([k,q])=>q&&q.v==='believe'&&k!=='clue'&&k!=='trace'&&k!=='evidence').length;}
 const dots=n=>'●'.repeat(Math.min(3,n))+'○'.repeat(Math.max(0,3-n));
 /* 마지막 추궁: 한쪽의 의심이 먼저 3개가 되면, 상대에게 추궁 한 번의 기회. 그 추궁이 판정될 때까지(또는 1분 안에 추궁하지 않으면) 총은 잠긴다. */
 const LAST_MS=60000;
@@ -1601,13 +1604,13 @@ $('confessBtn').onclick=()=>{if(S.room.end)return;
 
 /* 진술 대조: '진범은 따로 있다'는 낌새가 생겨야 나타남 */
 function checkUnlock(){
-  if(S.unlocked||!S.room||S.room.end)return;const r=S.room,rv=r.revealed||{},ch=chatArr();
+  if(S.unlocked||!S.room||S.room.end||S.room.jointUsed)return;const r=S.room,rv=r.revealed||{},ch=chatArr();
   const said=w=>ch.some(m=>m.from===w&&m.kind==='chat'&&OUTSIDER_RE.test(m.text));
-  if((beliefsBy('A')>=2&&beliefsBy('B')>=2)||(rv.A&&rv.B)||(said('A')&&said('B'))){S.unlocked=true;$('jointBtn').style.display='';sfx.unlock();toast('무언가 맞물리기 시작한다…');}
+  if((beliefsBy('A')>=3&&beliefsBy('B')>=3)||(rv.A&&rv.B)||(said('A')&&said('B'))){S.unlocked=true;$('jointBtn').style.display='';sfx.unlock();toast('무언가 맞물리기 시작한다…');}
 }
 $('jointBtn').onclick=()=>{
-  if(S.room.end)return;setAct('doc');sfx.paper();const su=setup(),mine=S.room.joint&&S.room.joint[S.me];
-  modal(`<h2>진술 대조</h2><p class="sub">두 사람의 기억을 맞대어 봅니다. 진술이 맞아떨어질 때만 받아들여집니다. 맞지 않으면 기각되고 남은 시간이 1분 줄어듭니다. 상대에게는 당신이 진술을 냈다는 사실만 알려집니다.</p>
+  if(S.room.end||S.room.jointUsed)return;setAct('doc');sfx.paper();const su=setup(),mine=S.room.joint&&S.room.joint[S.me];
+  modal(`<h2>진술 대조</h2><p class="sub">두 사람의 기억을 맞대어 봅니다. 진술이 맞아떨어질 때만 받아들여집니다. <b>기회는 한 판에 한 번뿐입니다.</b> 맞지 않으면 다시는 맞대어 볼 수 없습니다. 상대에게는 당신이 진술을 냈다는 사실만 알려집니다.</p>
     <div class="slotE"><div class="lb">그날 밤, 당신이 마주친 사람의 인상착의</div><select id="jt"><option value="">— 고르기 —</option>${su.jointOpts.map((t,i)=>`<option value="${i}" ${mine&&mine.trait==i?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
     <div class="slotE"><div class="lb">그 사람은 누구인가</div><select id="jwho"><option value="">— 고르기 —</option>${peopleList().map(p=>`<option value="${p.k}" ${mine&&mine.who===p.k?'selected':''}>${esc(p.who)} ${esc(p.name)}</option>`).join('')}</select></div>
     <div class="mBtns"><button class="ghost" onclick="closeModal()">닫기</button><button id="mJoint">진술 제출</button></div>`,()=>setAct('idle'));
@@ -1615,6 +1618,7 @@ $('jointBtn').onclick=()=>{
     NET.set(RP(S.code)+'/joint/'+S.me,{trait:+tr,who,t:NET.now()});closeModal();toast('진술을 제출했습니다. 상대의 진술을 기다립니다.');};};
 function renderJoint(){
   checkUnlock();const j=S.room.joint||{},b=$('jointBanner');
+  if(S.room.jointUsed){b.style.display='none';$('jointBtn').style.display='none';return;}
   if(j[S.opp]&&!j[S.me]){b.style.display='block';b.textContent='상대가 진술 대조를 요청했다.';if(!S.unlocked){S.unlocked=true;$('jointBtn').style.display='';}}
   else if(j[S.me]&&!j[S.opp]){b.style.display='block';b.textContent='진술 제출됨 · 상대의 진술을 기다리는 중';}
   else b.style.display='none';
@@ -1622,8 +1626,8 @@ function renderJoint(){
     const su=setup(),correct=su.culprit?su.trace.trait:CAUSES[su.cause].clues[su.variant].trait;
     const mins=s=>{const[a,b]=s.split(':').map(Number);return a*60+b},okT=s=>{const m=mins(s);return m>=22*60+15&&m<=22*60+25},okTr=x=>su.jointOpts[x]===correct;
     if(!su.culprit&&okTr(j.A.trait)&&okTr(j.B.trait)&&j.A.who===su.cause&&j.B.who===su.cause)endGame({type:'truth'});
-    else{NET.update(RP(S.code),{endAt:(S.room.endAt||NET.now())-PENALTY});NET.remove(RP(S.code)+'/joint');
-      NET.push(RP(S.code)+'/chat',{from:'sys',kind:'sys',text:'진술 대조 실패. 두 사람의 기억이 맞지 않는다. (−1분)',t:NET.now()});}}
+    else{NET.update(RP(S.code),{jointUsed:true});NET.remove(RP(S.code)+'/joint');
+      NET.push(RP(S.code)+'/chat',{from:'sys',kind:'sys',text:'진술 대조 실패. 두 사람의 기억은 맞지 않았다. 다시는 맞대어 볼 수 없다.',t:NET.now()});}}
 }
 
 /* 채팅 */
@@ -1869,7 +1873,7 @@ $('toTitle').onclick=()=>{try{sessionStorage.removeItem('nm2_sess')}catch(e){}lo
 /* 한 번 더: 같은 방, 같은 두 사람으로 다시 */
 $('againBtn').onclick=()=>{const r=S.room;if(!r)return;statAll(['again']);const players={};
   ['A','B'].forEach(x=>{if(r.players[x])players[x]={name:r.players[x].name,online:r.players[x].online!==false}});
-  NET.update(RP(S.code),{status:'lobby',round:(r.round||0)+1,players,setup:null,end:null,chat:null,presented:null,alibiShared:null,revealed:null,memo:null,inter:null,turn:null,joint:null,armAt:null,last:null,startAt:null,endAt:null,checkEndAt:null,freeOk:r.freeOk||docLoad().story});
+  NET.update(RP(S.code),{status:'lobby',round:(r.round||0)+1,players,setup:null,end:null,chat:null,presented:null,alibiShared:null,revealed:null,memo:null,inter:null,turn:null,joint:null,jointUsed:null,armAt:null,last:null,startAt:null,endAt:null,checkEndAt:null,freeOk:r.freeOk||docLoad().story});
   NET.remove(LP(S.code));};
 
 /* 도감 */
