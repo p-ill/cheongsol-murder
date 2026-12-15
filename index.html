@@ -1719,7 +1719,7 @@ function renderStop(){const r=S.room,b=$('stopBtn');if(!b)return;if(!r||!isUnl(r
 $('stopBtn').onclick=()=>{const r=S.room;if(!r||r.end)return;const st=r.stop||{};
   if(st[S.me]){NET.remove(RP(S.code)+'/stop/'+S.me);return;}
   if(st[S.opp]){NET.update(RP(S.code)+'/stop',{[S.me]:NET.now()});sysMsg(`${pName(S.me)}도 동의했다. 심문을 여기서 끝낸다.`);return;}
-  modal(`<h2>심문 끝내기</h2><p>상대도 동의하면 심문이 끝나고, <b>지금까지 받은 의심 수</b>로 판정합니다. 시간 초과와 같은 방식이에요.</p><div class="mBtns"><button class="ghost" onclick="closeModal()">계속한다</button><button id="mStop" class="danger">끝내자고 한다</button></div>`);
+  modal(`<h2>심문 끝내기</h2><p>상대도 동의하면 심문이 끝나고, <b>지금까지 받은 의심 수</b>로 판정합니다. 시간 초과와 같은 방식입니다..</p><div class="mBtns"><button class="ghost" onclick="closeModal()">계속한다</button><button id="mStop" class="danger">끝내자고 한다</button></div>`);
   $('mStop').onclick=()=>{NET.update(RP(S.code)+'/stop',{[S.me]:NET.now()});sysMsg(`${pName(S.me)}가 심문을 끝내자고 한다.`);closeModal();};};
 function tickTimer(){
   updBanner();
